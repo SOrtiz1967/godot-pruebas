@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bgblrehq1cblj"]
+
+[ext_resource type="Script" uid="uid://0trlm0kxq7yt" path="res://capo.gd" id="1_82cay"]
+[ext_resource type="Texture2D" uid="uid://c3a8ihvmq8pv1" path="res://881014-1752787989-removebg-preview.png" id="1_775sm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_82cay"]
+radius = 57.14018
+
+[node name="capo" type="CharacterBody2D" unique_id=314108569]
+position = Vector2(575, 334)
+motion_mode = 1
+script = ExtResource("1_82cay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=715009377]
+position = Vector2(1.0000076, -2)
+scale = Vector2(0.38000003, 0.3141025)
+texture = ExtResource("1_775sm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532864333]
+shape = SubResource("CircleShape2D_82cay")
+
+[node name="Canon" type="Marker2D" parent="." unique_id=458852611]
+
+[node name="TimerDisparo" type="Timer" parent="." unique_id=774687119]
+wait_time = 0.059
+autostart = true
+
+[connection signal="timeout" from="TimerDisparo" to="." method="_on_timer_disparo_timeout"]
